@@ -423,6 +423,13 @@ th,td{padding:15px 17px}
 .source-card{border:1px solid #ffffff20;border-radius:16px;padding:18px;background:#ffffff08}
 .source-card p{font-size:13px}
 
+
+.application-card h3,.glossary-card h3{letter-spacing:-.025em}
+#applications .info-card,#glossary .info-card{min-height:100%}
+#glossary .info-card{border-left:2px solid #ffb3c544}
+#references .source-link{margin-top:4px}
+@media(max-width:620px){#applications .grid.two,#glossary .grid.two{grid-template-columns:1fr}}
+
 </style>
 </head>
 <body>
@@ -462,6 +469,8 @@ th,td{padding:15px 17px}
     <a href="#auto"><span class="num">03</span> Nhiệt độ tự bốc cháy</a>
     <a href="#compare"><span class="num">04</span> Bảng tổng kết</a>
     <a href="#references"><span class="num">05</span> Nguồn tham khảo</a>
+    <a href="#applications"><span class="num">06</span> Liên hệ thực tế</a>
+    <a href="#glossary"><span class="num">07</span> Từ điển nhanh</a>
     <a class="quiz-link" href="#quiz"><span class="num">✦</span> Câu hỏi tương tác</a>
    </aside>
   <div class="confusion-dock" id="confusionDock">
@@ -623,7 +632,7 @@ th,td{padding:15px 17px}
        <h3>Ví dụ cần nhớ</h3>
        <div class="metric-grid" style="grid-template-columns:1fr 1fr">
         <div class="metric-card"><div class="metric">13°C</div><div class="metric-label">Ethanol</div></div>
-        <div class="metric-card"><div class="metric" style="font-size:27px">Rất thấp</div><div class="metric-label">Xăng · theo tài liệu</div></div>
+        <div class="metric-card"><div class="metric" style="font-size:27px">Rất thấp</div><div class="metric-label">Xăng · điểm chớp cháy thấp</div></div>
        </div>
        <p>Xăng có điểm chớp cháy rất thấp nên hơi xăng có thể bắt lửa ngay ở nhiệt độ môi trường thông thường. Ethanol có điểm chớp cháy khoảng 13°C.</p>
        <div class="callout"><strong>Ghi nhớ:</strong> Điểm chớp cháy càng thấp thì chất lỏng càng dễ tạo hơi có khả năng bắt lửa ở nhiệt độ thấp.</div>
@@ -710,13 +719,13 @@ th,td{padding:15px 17px}
      <div class="callout"><strong>Góc nhìn khoa học:</strong> Không nên so sánh hai giá trị điểm chớp cháy nếu chưa biết chúng được đo bằng cùng phương pháp và điều kiện.</div>
 
      <h3>Phương pháp cốc hở Cleveland</h3>
-     <p>Tài liệu nêu TCVN 7498:2005 và thiết bị cốc hở Cleveland để xác định điểm chớp cháy của nhiên liệu. Mô tả dưới đây chỉ giúp hiểu nguyên lý của phép thử:</p>
+     <p>Phần kiến thức ban đầu giới thiệu TCVN 7498:2005 và thiết bị cốc hở Cleveland trong nội dung xác định điểm chớp cháy của nhiên liệu. Mô tả dưới đây chỉ giúp hiểu nguyên lý của phép thử:</p>
      <div class="number-list" style="margin-top:12px">
       <div class="step"><div><b>Chuẩn bị mẫu</b><p>Mẫu nhiên liệu được cho vào cốc thử và đun nóng bằng thiết bị chuyên dụng.</p></div></div>
       <div class="step"><div><b>Quan sát trong phép thử</b><p>Trong quá trình gia nhiệt, ngọn lửa thử được đưa ngang qua bề mặt mẫu tại những khoảng thời gian xác định.</p></div></div>
       <div class="step"><div><b>Ghi nhận nhiệt độ</b><p>Khi hơi nhiên liệu bùng cháy khi tiếp xúc với ngọn lửa thử, nhiệt độ tại thời điểm đó được ghi nhận.</p></div></div>
      </div>
-     <p class="note" style="font-size:11px;color:#eabfca">Đây là nội dung giải thích trong tài liệu, không phải hướng dẫn tự thực hiện thí nghiệm.</p>
+     <p class="note" style="font-size:11px;color:#eabfca">Đây là mô tả khái quát về một phép thử tiêu chuẩn. Việc thử nghiệm chất dễ cháy thuộc môi trường phòng thí nghiệm chuyên môn, không phải hoạt động tự thực hiện.</p>
     </div>
    </section>
 
@@ -778,7 +787,7 @@ th,td{padding:15px 17px}
       </div>
       <p style="font-size:12px">Khi sử dụng oxygen tinh khiết thay cho không khí, lượng nitrogen đi kèm giảm đáng kể, giúp nhiệt độ ngọn lửa tăng cao.</p>
      </div>
-     <div class="callout"><strong>Ví dụ:</strong> Đèn xì oxygen – acetylene được sử dụng trong công nghiệp hàn và cắt kim loại. Nhiệt độ ngọn lửa có thể đạt khoảng 3.410 K theo tài liệu.</div>
+     <div class="callout"><strong>Ví dụ:</strong> Đèn xì oxygen – acetylene được sử dụng trong công nghiệp hàn và cắt kim loại. Bộ số liệu ban đầu dùng mốc tham khảo khoảng 3.410 K; giá trị thực phụ thuộc nhiên liệu và điều kiện cháy.</div>
      <div class="rule"></div>
      <h3>Ứng dụng của nhiệt độ ngọn lửa</h3>
      <div class="grid two" style="margin-top:12px">
@@ -807,7 +816,7 @@ th,td{padding:15px 17px}
      <div class="grid two" style="margin-top:16px">
       <div class="info-card soft">
        <h3>Đặc điểm</h3>
-       <div class="keyline"><b>01.</b><span>Không cố định; tài liệu nêu giá trị thường giảm khi áp suất môi trường hoặc nồng độ oxygen tăng lên.</span></div>
+       <div class="keyline"><b>01.</b><span>Không phải hằng số tuyệt đối; kết quả phụ thuộc điều kiện thử như áp suất, nồng độ oxygen, thể tích và vật liệu bình thử. Không nên suy luận rằng mọi thay đổi đều làm nhiệt độ tăng hoặc giảm theo cùng một chiều.</span></div>
        <div class="keyline"><b>02.</b><span>Không cần mồi lửa; hiện tượng xảy ra do sự tích tụ nhiệt nội tại của chất khi đạt ngưỡng.</span></div>
        <div class="keyline"><b>03.</b><span>Nhiệt độ tự bốc cháy càng thấp thì khả năng gây cháy nổ càng cao.</span></div>
       </div>
@@ -868,8 +877,61 @@ th,td{padding:15px 17px}
       <h3>Ví dụ phân biệt: cùng một chất pentane</h3>
       <div class="grid two" style="margin-top:10px">
        <div><div class="metric">−49°C</div><div class="metric-label">Điểm chớp cháy</div><p>Chỉ cần có tia lửa, hơi pentane có thể bắt lửa ngay cả khi rất lạnh.</p></div>
-       <div><div class="metric">285°C</div><div class="metric-label">Nhiệt độ tự bốc cháy</div><p>Trong bảng ví dụ ban đầu, ngưỡng tự bốc cháy được ghi là 285°C; đây là giá trị tham khảo gắn với điều kiện thử nghiệm.</p></div>
+       <div><div class="metric">285°C</div><div class="metric-label">Nhiệt độ tự bốc cháy</div><p>Trong bảng ví dụ đang dùng, ngưỡng tự bốc cháy được ghi là 285°C; đây là giá trị tham khảo gắn với điều kiện thử nghiệm.</p></div>
       </div>
+     </div>
+    </div>
+   </section>
+
+   <section class="section" id="applications">
+    <div class="section-card reveal">
+     <div class="section-kicker">06 · LIÊN HỆ THỰC TẾ</div>
+     <h2>Ba tình huống để vận dụng kiến thức</h2>
+     <p class="intro">Các đại lượng nhiệt không chỉ là con số trong bảng. Chúng giúp mô tả những khía cạnh khác nhau của nguy cơ cháy và quá trình truyền nhiệt.</p>
+     <div class="grid two" style="margin-top:17px">
+      <div class="info-card soft">
+       <span class="tag">TÌNH HUỐNG 01</span>
+       <h3 style="margin-top:9px">Chất lỏng bay hơi ở nhiệt độ phòng</h3>
+       <p>Khi đánh giá một chất lỏng dễ bay hơi, điểm chớp cháy giúp trả lời câu hỏi: ở nhiệt độ nào hơi phía trên bề mặt có thể tạo hỗn hợp bắt lửa khi gặp nguồn mồi?</p>
+       <p><b>Đại lượng cần quan tâm:</b> điểm chớp cháy, áp suất hơi và giới hạn cháy.</p>
+      </div>
+      <div class="info-card">
+       <span class="tag">TÌNH HUỐNG 02</span>
+       <h3 style="margin-top:9px">Một hệ thống gia nhiệt công nghiệp</h3>
+       <p>Kỹ sư cần hiểu mức nhiệt của phản ứng cháy để dự đoán truyền nhiệt, lựa chọn vật liệu và đánh giá hiệu suất. Nhiệt độ đoạn nhiệt là mốc lý thuyết; ngọn lửa thực còn chịu thất thoát nhiệt.</p>
+       <p><b>Đại lượng cần quan tâm:</b> nhiệt độ ngọn lửa và nhiệt độ đoạn nhiệt.</p>
+      </div>
+      <div class="info-card">
+       <span class="tag">TÌNH HUỐNG 03</span>
+       <h3 style="margin-top:9px">Đánh giá nguy cơ tự bốc cháy</h3>
+       <p>Khi xem xét thiết bị hoặc vật liệu có thể tiếp xúc với bề mặt nóng, nhiệt độ tự bốc cháy là một dữ liệu tham khảo. Tuy nhiên, phải đọc cùng phương pháp thử và điều kiện sử dụng.</p>
+       <p><b>Đại lượng cần quan tâm:</b> nhiệt độ tự bốc cháy, điều kiện môi trường và thông tin SDS.</p>
+      </div>
+      <div class="info-card">
+       <span class="tag">TÌNH HUỐNG 04</span>
+       <h3 style="margin-top:9px">Sản phẩm cháy và khí CO</h3>
+       <p>Đốt cháy không hoàn toàn có thể tạo carbon monoxide (CO), một khí độc không màu, không mùi. Vì vậy, nguy cơ cháy còn gắn với nguy cơ từ sản phẩm cháy chứ không chỉ nhiệt độ ngọn lửa.</p>
+       <p><b>Điều cần nhớ:</b> CO không thể được nhận biết an toàn bằng giác quan.</p>
+      </div>
+     </div>
+     <div class="callout"><strong>Liên hệ an toàn:</strong> Không tự thử đốt nóng, tạo hơi hoặc kiểm tra khả năng bắt cháy của hóa chất. Hãy dùng thông tin SDS và hướng dẫn của giáo viên/người phụ trách an toàn; các phép thử tiêu chuẩn chỉ được thực hiện trong cơ sở chuyên môn.</div>
+    </div>
+   </section>
+
+   <section class="section" id="glossary">
+    <div class="section-card reveal">
+     <div class="section-kicker">07 · TỪ ĐIỂN NHANH</div>
+     <h2>Những thuật ngữ nên nhớ</h2>
+     <p class="intro">Một số khái niệm xuất hiện xuyên suốt tài liệu. Nắm được từ khóa sẽ giúp bạn đọc bảng số liệu và các tiêu chuẩn chính xác hơn.</p>
+     <div class="grid two" style="margin-top:16px">
+      <div class="info-card"><h3>Áp suất hơi</h3><p>Áp suất do hơi của chất tạo ra khi cân bằng với pha lỏng trong điều kiện xác định; liên quan đến xu hướng bay hơi.</p></div>
+      <div class="info-card"><h3>Độ bay hơi</h3><p>Mức độ một chất dễ chuyển sang pha hơi. Độ bay hơi chịu ảnh hưởng bởi bản chất chất và nhiệt độ.</p></div>
+      <div class="info-card"><h3>LFL / UFL</h3><p>Giới hạn cháy dưới và giới hạn cháy trên: hai biên nồng độ hơi trong không khí mà ngoài khoảng đó ngọn lửa thường không lan truyền trong điều kiện thử xác định.</p></div>
+      <div class="info-card"><h3>Điểm cháy duy trì</h3><p>Nhiệt độ mà hơi có thể tiếp tục cháy sau khi đã được mồi; thường cao hơn điểm chớp cháy.</p></div>
+      <div class="info-card"><h3>Nhiệt độ đoạn nhiệt</h3><p>Nhiệt độ lý thuyết của sản phẩm cháy theo giả định không có nhiệt trao đổi với môi trường.</p></div>
+      <div class="info-card"><h3>SDS</h3><p>Safety Data Sheet – Phiếu an toàn hóa chất, cung cấp thông tin về nguy cơ, bảo quản, xử lý và ứng phó phù hợp.</p></div>
+      <div class="info-card"><h3>Cháy hoàn toàn</h3><p>Quá trình oxy hóa nhiên liệu diễn ra đến mức sản phẩm chính thường gặp của carbon và hydrogen là CO₂ và H₂O.</p></div>
+      <div class="info-card"><h3>Cháy không hoàn toàn</h3><p>Quá trình cháy không chuyển hóa hoàn toàn nhiên liệu; có thể tạo CO, muội than hoặc các sản phẩm khác.</p></div>
      </div>
     </div>
    </section>
@@ -893,8 +955,8 @@ th,td{padding:15px 17px}
         <button class="option" data-option="d"><span class="letter">D</span><span>Nhiệt độ làm chất đông đặc.</span></button>
        </div><div class="feedback" aria-live="polite"></div>
       </div>
-      <div class="question" data-correct="c" data-explanation="Theo tài liệu, ethanol có điểm chớp cháy khoảng 13°C.">
-       <div class="question-title"><span class="qnum">02</span><h3>Điểm chớp cháy của ethanol được nêu trong tài liệu là khoảng bao nhiêu?</h3></div>
+      <div class="question" data-correct="c" data-explanation="Trong bộ số liệu đang học, ethanol được ghi với điểm chớp cháy khoảng 13°C.">
+       <div class="question-title"><span class="qnum">02</span><h3>Trong bộ số liệu đang học, điểm chớp cháy của ethanol được ghi khoảng bao nhiêu?</h3></div>
        <div class="options">
         <button class="option" data-option="a"><span class="letter">A</span><span>37,8°C</span></button>
         <button class="option" data-option="b"><span class="letter">B</span><span>111°C</span></button>
@@ -912,7 +974,7 @@ th,td{padding:15px 17px}
        </div><div class="feedback" aria-live="polite"></div>
       </div>
       <div class="question" data-correct="d" data-explanation="Nhiệt độ ngọn lửa phụ thuộc vào bản chất nhiên liệu, lượng oxygen, điều kiện môi trường và thất thoát nhiệt.">
-       <div class="question-title"><span class="qnum">04</span><h3>Yếu tố nào được tài liệu nêu là có ảnh hưởng đến nhiệt độ ngọn lửa?</h3></div>
+       <div class="question-title"><span class="qnum">04</span><h3>Những yếu tố nào có thể ảnh hưởng đến nhiệt độ ngọn lửa?</h3></div>
        <div class="options">
         <button class="option" data-option="a"><span class="letter">A</span><span>Bản chất nhiên liệu.</span></button>
         <button class="option" data-option="b"><span class="letter">B</span><span>Lượng oxygen tham gia phản ứng.</span></button>
@@ -948,7 +1010,7 @@ th,td{padding:15px 17px}
        </div><div class="feedback" aria-live="polite"></div>
       </div>
       <div class="question" data-correct="d" data-explanation="Pentane được dùng để so sánh: điểm chớp cháy −49°C và nhiệt độ tự bốc cháy 285°C.">
-       <div class="question-title"><span class="qnum">08</span><h3>Trong ví dụ pentane, cặp giá trị nào được nêu trong tài liệu?</h3></div>
+       <div class="question-title"><span class="qnum">08</span><h3>Trong ví dụ pentane của bài, cặp giá trị nào được dùng để phân biệt hai khái niệm?</h3></div>
        <div class="options">
         <button class="option" data-option="a"><span class="letter">A</span><span>Điểm chớp cháy 13°C; tự bốc cháy 210°C.</span></button>
         <button class="option" data-option="b"><span class="letter">B</span><span>Điểm chớp cháy 37,8°C; tự bốc cháy 470°C.</span></button>
@@ -1025,8 +1087,6 @@ th,td{padding:15px 17px}
     </div>
    </section>
 
-   </section>
-
    <div class="callout reveal"><strong>Hoàn thành tài liệu!</strong> Bạn có thể quay lại trang trình chiếu để xem lại phần tóm tắt trực quan.</div>
    <div style="margin-top:17px"><a class="btn btn-ghost" href="../">← Quay lại trang trình chiếu</a></div>
   </article>
@@ -1034,7 +1094,7 @@ th,td{padding:15px 17px}
 </main>
 
 <footer class="footer">
- <div class="container footer-inner"><span>HÓA HỌC 10 · BÀI 6 · TÀI LIỆU HỌC TẬP</span><span>Nội dung được biên soạn từ file Word do người học cung cấp.</span></div>
+ <div class="container footer-inner"><span>HÓA HỌC 10 · BÀI 6 · TÀI LIỆU HỌC TẬP</span><span>Nội dung nền tảng từ tài liệu học tập ban đầu, được mở rộng và đối chiếu với các nguồn tham khảo công khai.</span></div>
 </footer>
 
 <script>
