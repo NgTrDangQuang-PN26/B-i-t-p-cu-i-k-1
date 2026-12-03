@@ -430,6 +430,60 @@ th,td{padding:15px 17px}
 #references .source-link{margin-top:4px}
 @media(max-width:620px){#applications .grid.two,#glossary .grid.two{grid-template-columns:1fr}}
 
+
+/* On-page study assistant: local, document-grounded Q&A. */
+.study-assistant{position:fixed;left:clamp(12px,2vw,24px);bottom:clamp(12px,2vw,24px);z-index:125;font-family:inherit}
+.study-assistant-trigger{display:flex;align-items:center;gap:10px;padding:10px 14px 10px 10px;border:1px solid #ffbfd04d;border-radius:17px;background:rgba(45,7,22,.96);color:#fff4f6;box-shadow:0 13px 34px #09000766;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.study-assistant-trigger:hover{transform:translateY(-2px);border-color:#ffb7c6a8;background:rgba(68,10,31,.98)}
+.assistant-avatar{width:34px;height:34px;display:grid;place-items:center;border-radius:12px;background:linear-gradient(135deg,#ffd4de,#ec6384);color:#4a0b20;box-shadow:0 5px 16px #ed527644}
+.assistant-avatar svg{width:21px;height:21px}
+.assistant-trigger-copy{display:flex;flex-direction:column;gap:2px;text-align:left}
+.assistant-trigger-copy strong{font-size:11px;font-weight:950;letter-spacing:.01em}
+.assistant-trigger-copy small{font-size:9px;color:#eebdca}
+.assistant-online{width:7px;height:7px;border-radius:50%;background:#8de0b0;box-shadow:0 0 0 4px #8de0b01c;margin-left:4px}
+.study-assistant-panel{position:absolute;left:0;bottom:calc(100% + 12px);width:min(390px,calc(100vw - 28px));height:min(600px, min(72vh,680px));min-height:390px;display:none;flex-direction:column;overflow:hidden;border:1px solid #ffbfd044;border-radius:22px;background:rgba(35,6,18,.98);box-shadow:0 22px 70px #080007b3;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);color:#fff1f4}
+.study-assistant.open .study-assistant-panel{display:flex;animation:assistantPanelIn .24s cubic-bezier(.18,.8,.22,1) both}
+@keyframes assistantPanelIn{from{opacity:0;transform:translateY(12px) scale(.97)}to{opacity:1;transform:none}}
+.assistant-panel-head{display:flex;align-items:center;gap:10px;padding:14px 15px;border-bottom:1px solid #ffffff1b;background:linear-gradient(110deg,#68132f77,#2a071866)}
+.assistant-panel-head .assistant-avatar{width:37px;height:37px;flex:none}
+.assistant-head-copy{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}
+.assistant-head-copy strong{font-size:13px;font-weight:950}
+.assistant-head-copy span{font-size:10px;color:#efc4ce}
+.assistant-close,.assistant-clear{width:31px;height:31px;border:1px solid #ffffff20;border-radius:10px;background:#ffffff0b;color:#ffe8ed;font-weight:900;cursor:pointer}
+.assistant-close:hover,.assistant-clear:hover{background:#ffb4c51d}
+.assistant-scope{margin:11px 13px 0;padding:9px 10px;border:1px solid #ffb4c32a;border-radius:11px;background:#ffb4c30d;color:#f2cbd4;font-size:10px;line-height:1.5}
+.assistant-scope b{color:#ffd2dc}
+.assistant-messages{flex:1;min-height:0;overflow:auto;display:flex;flex-direction:column;gap:11px;padding:14px 13px 10px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#91405c transparent}
+.assistant-message{max-width:94%;display:flex;flex-direction:column;gap:5px;animation:assistantMessageIn .22s ease both}
+@keyframes assistantMessageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+.assistant-message.user{align-self:flex-end;align-items:flex-end}
+.assistant-message.bot{align-self:flex-start}
+.assistant-bubble{padding:10px 12px;border:1px solid #ffffff17;border-radius:14px;background:#ffffff0b;color:#ffedf1;font-size:12px;line-height:1.65;overflow-wrap:anywhere;white-space:pre-wrap}
+.assistant-message.user .assistant-bubble{background:linear-gradient(135deg,#8d1c40,#65132f);border-color:#ffb2c532;color:#fff7f9;border-bottom-right-radius:5px}
+.assistant-message.bot .assistant-bubble{border-bottom-left-radius:5px}
+.assistant-bubble strong{color:#ffd0dc}
+.assistant-message-meta{font-size:9px;color:#dbaebc;padding:0 4px}
+.assistant-answer-link{display:inline-flex;align-items:center;gap:5px;margin-top:7px;color:#ffc0d0;font-size:10px;font-weight:900;text-decoration:underline;text-underline-offset:3px}
+.assistant-suggestions{display:flex;gap:6px;overflow-x:auto;padding:2px 13px 11px;scrollbar-width:none}
+.assistant-suggestions::-webkit-scrollbar{display:none}
+.assistant-suggestion{flex:none;padding:7px 10px;border:1px solid #ffb8c638;border-radius:999px;background:#ffb8c310;color:#ffdce4;font-size:10px;font-weight:800;cursor:pointer;transition:background .2s,border-color .2s}
+.assistant-suggestion:hover{background:#ffb8c326;border-color:#ffb8c37d}
+.assistant-composer{display:flex;align-items:flex-end;gap:8px;padding:11px 12px;border-top:1px solid #ffffff1b;background:#1d0611}
+.assistant-input{flex:1;min-width:0;max-height:92px;resize:none;border:1px solid #ffffff24;border-radius:12px;padding:10px 11px;background:#ffffff0b;color:#fff2f5;font:inherit;font-size:12px;line-height:1.45;outline:none}
+.assistant-input::placeholder{color:#c99aa8}
+.assistant-input:focus{border-color:#ffabc77d;box-shadow:0 0 0 3px #ffabc714}
+.assistant-send{height:39px;min-width:40px;border:0;border-radius:12px;background:linear-gradient(135deg,#ffd1dc,#ed5c7d);color:#4b0b20;font-size:17px;font-weight:950;cursor:pointer}
+.assistant-send:disabled{opacity:.45;cursor:not-allowed}
+.assistant-footnote{padding:0 13px 10px;background:#1d0611;color:#bd929f;font-size:9px;line-height:1.45}
+@media(max-width:620px){
+ .study-assistant{left:10px;bottom:calc(10px + env(safe-area-inset-bottom))}
+ .study-assistant-trigger{padding:8px 10px;border-radius:14px}
+ .assistant-avatar{width:31px;height:31px}
+ .assistant-trigger-copy strong{font-size:10px}
+ .study-assistant-panel{width:calc(100vw - 20px);height:min(72vh,600px);min-height:370px;bottom:calc(100% + 9px);border-radius:18px}
+}
+@media(prefers-reduced-motion:reduce){.study-assistant-panel,.assistant-message{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -1095,12 +1149,154 @@ th,td{padding:15px 17px}
  </div>
 </main>
 
+<div class="study-assistant" id="studyAssistant">
+ <div class="study-assistant-panel" id="studyAssistantPanel" role="dialog" aria-label="Trợ lý học tập Hóa học" aria-modal="false">
+  <div class="assistant-panel-head">
+   <div class="assistant-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8 8 0 0 0-8 8v3a2 2 0 0 0 2 2h1v-5H6"/><path d="M20 11.5a8 8 0 0 0-16 0"/><rect x="5" y="11.5" width="3.5" height="5.5" rx="1.5"/><rect x="15.5" y="11.5" width="3.5" height="5.5" rx="1.5"/><path d="M9 19c1 .8 2 1 3 1s2-.2 3-1"/><path d="M10 8.5h.01M14 8.5h.01"/></svg></div>
+   <div class="assistant-head-copy"><strong>Trợ lý học tập Hóa học</strong><span>Đang sẵn sàng · Nội dung bài học</span></div>
+   <button class="assistant-clear" type="button" id="assistantClear" title="Xóa cuộc trò chuyện" aria-label="Xóa cuộc trò chuyện">↺</button>
+   <button class="assistant-close" type="button" id="assistantClose" aria-label="Đóng trợ lý">×</button>
+  </div>
+  <div class="assistant-scope"><b>Mình có thể giúp bạn:</b> giải thích thuật ngữ, phân biệt các mốc nhiệt, tóm tắt ý chính và tìm đúng phần trong tài liệu.</div>
+  <div class="assistant-messages" id="assistantMessages" aria-live="polite">
+   <div class="assistant-message bot"><div class="assistant-bubble">Xin chào! 👋 Mình là trợ lý học tập của tài liệu Hóa học 10. Bạn đang thắc mắc phần nào? Hãy chọn câu hỏi gợi ý hoặc nhập câu hỏi bên dưới nhé.</div><div class="assistant-message-meta">Trợ lý học tập · vừa xong</div></div>
+  </div>
+  <div class="assistant-suggestions" id="assistantSuggestions">
+   <button class="assistant-suggestion" type="button" data-question="Điểm chớp cháy là gì?">Điểm chớp cháy là gì?</button>
+   <button class="assistant-suggestion" type="button" data-question="Phân biệt điểm chớp cháy và điểm cháy duy trì.">Phân biệt hai điểm cháy</button>
+   <button class="assistant-suggestion" type="button" data-question="Nhiệt độ tự bốc cháy là gì?">Tự bốc cháy là gì?</button>
+   <button class="assistant-suggestion" type="button" data-question="Vì sao thiếu oxygen có thể tạo khí CO?">Vì sao tạo CO?</button>
+  </div>
+  <form class="assistant-composer" id="assistantForm">
+   <textarea class="assistant-input" id="assistantInput" rows="1" maxlength="500" placeholder="Nhập thắc mắc của bạn..." aria-label="Nhập câu hỏi"></textarea>
+   <button class="assistant-send" id="assistantSend" type="submit" aria-label="Gửi câu hỏi">↑</button>
+  </form>
+  <div class="assistant-footnote">Trợ lý tra cứu nội dung tích hợp trong trang; không thay thế giáo viên, SDS hoặc hướng dẫn an toàn chuyên môn.</div>
+ </div>
+ <button class="study-assistant-trigger" type="button" id="studyAssistantToggle" aria-expanded="false" aria-controls="studyAssistantPanel">
+  <span class="assistant-avatar" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3.5a8 8 0 0 0-8 8v3a2 2 0 0 0 2 2h1v-5H6"/><path d="M20 11.5a8 8 0 0 0-16 0"/><rect x="5" y="11.5" width="3.5" height="5.5" rx="1.5"/><rect x="15.5" y="11.5" width="3.5" height="5.5" rx="1.5"/><path d="M9 19c1 .8 2 1 3 1s2-.2 3-1"/></svg></span>
+  <span class="assistant-trigger-copy"><strong>Hỏi trợ lý học tập</strong><small>Giải đáp thắc mắc bài học</small></span>
+  <i class="assistant-online" aria-hidden="true"></i>
+ </button>
+</div>
+
 <footer class="footer">
  <div class="container footer-inner"><span>HÓA HỌC 10 · BÀI 6 · TÀI LIỆU HỌC TẬP</span><span>Nội dung nền tảng từ tài liệu học tập ban đầu, được mở rộng và đối chiếu với các nguồn tham khảo công khai.</span></div>
 </footer>
 
 <script>
 (function(){
+ // Local study assistant. Answers are deliberately grounded in this document.
+ const assistant=document.getElementById('studyAssistant');
+ const assistantToggle=document.getElementById('studyAssistantToggle');
+ const assistantClose=document.getElementById('assistantClose');
+ const assistantClear=document.getElementById('assistantClear');
+ const assistantPanel=document.getElementById('studyAssistantPanel');
+ const assistantForm=document.getElementById('assistantForm');
+ const assistantInput=document.getElementById('assistantInput');
+ const assistantMessages=document.getElementById('assistantMessages');
+ const assistantSend=document.getElementById('assistantSend');
+ function setAssistantOpen(open){
+  if(!assistant||!assistantToggle)return;
+  assistant.classList.toggle('open',open);
+  assistantToggle.setAttribute('aria-expanded',open?'true':'false');
+  if(open&&assistantInput)setTimeout(()=>assistantInput.focus(),80);
+ }
+ function normalizeQuestion(value){
+  return String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9°]+/g,' ').trim();
+ }
+ function appendAssistantMessage(kind,text,link){
+  const wrapper=document.createElement('div');wrapper.className='assistant-message '+kind;
+  const bubble=document.createElement('div');bubble.className='assistant-bubble';bubble.textContent=text;
+  if(link){
+   const anchor=document.createElement('a');anchor.className='assistant-answer-link';anchor.href='#'+link.id;anchor.textContent='Đọc tiếp: '+link.label+' ↗';
+   anchor.addEventListener('click',()=>setAssistantOpen(false));bubble.appendChild(document.createElement('br'));bubble.appendChild(anchor);
+  }
+  const meta=document.createElement('div');meta.className='assistant-message-meta';meta.textContent=kind==='user'?'Bạn':'Trợ lý học tập';
+  wrapper.append(bubble,meta);assistantMessages.appendChild(wrapper);assistantMessages.scrollTop=assistantMessages.scrollHeight;
+ }
+ const assistantKnowledge=[
+  {keys:['diem chop chay','flash point','flashpoint'],answer:'Điểm chớp cháy là nhiệt độ thấp nhất mà tại đó chất lỏng tạo đủ hơi để hỗn hợp hơi–không khí có thể bắt lửa khi gặp nguồn mồi trong điều kiện phép thử. Hiện tượng thường chỉ lóe lên trong thời gian ngắn; nó không đồng nghĩa với nhiệt độ sôi.',section:'flash',label:'Điểm chớp cháy'},
+  {keys:['diem chay duy tri','fire point','chay duy tri'],answer:'Điểm cháy duy trì (fire point) là mốc nhiệt độ mà hơi có thể tiếp tục cháy sau khi đã được mồi. Điểm chớp cháy chỉ mô tả hiện tượng bắt lửa thoáng qua; điểm cháy duy trì nhấn mạnh khả năng tiếp tục cháy. Hai giá trị có liên quan nhưng không thể thay thế cho nhau.',section:'flash',label:'Điểm chớp cháy – phân biệt điểm cháy duy trì'},
+  {keys:['ap suat hoi','hoi bao hoa','do bay hoi','volatile'],answer:'Áp suất hơi phản ánh xu hướng các phân tử đi vào pha hơi khi chất ở trạng thái cân bằng với pha lỏng. Ở cùng nhiệt độ, áp suất hơi cao thường cho thấy chất dễ tạo hơi hơn. Tuy nhiên, áp suất hơi không phải là điểm chớp cháy: khả năng bắt lửa còn phụ thuộc giới hạn cháy, thành phần hơi, áp suất và phương pháp thử.',section:'flash',label:'Áp suất hơi và độ bay hơi'},
+  {keys:['lfl','ufl','gioi han chay','gioi han bat chay','lower flammable','upper flammable'],answer:'LFL là giới hạn cháy dưới: phía dưới mức này, hỗn hợp thường quá loãng để ngọn lửa lan truyền. UFL là giới hạn cháy trên: phía trên mức này, hỗn hợp thường quá đậm đặc để ngọn lửa lan truyền. Hai giới hạn tạo thành một khoảng nồng độ có thể cháy trong điều kiện thử xác định; chúng thay đổi theo chất và điều kiện.',section:'flash',label:'Giới hạn cháy LFL/UFL'},
+  {keys:['coc ho','cleveland','coc kin','pensky','phuong phap thu','astm d93','t cvn'],answer:'Phép thử cốc hở và cốc kín có cách bố trí khác nhau nên kết quả điểm chớp cháy có thể khác. Cleveland là phương pháp cốc hở được nhắc trong tài liệu ban đầu; Pensky–Martens là ví dụ về phương pháp cốc kín. Khi so sánh số liệu, cần ghi rõ tiêu chuẩn, thiết bị và điều kiện thử. Đây là phép thử chuyên môn, không phải hoạt động tự làm ở nhà.',section:'flash',label:'Phương pháp xác định điểm chớp cháy'},
+  {keys:['nhiet do ngon lua','flame temperature','ngon lua nong','nhiet do doan nhiet','doan nhiet','adiabatic'],answer:'Nhiệt độ ngọn lửa mô tả mức nóng của vùng phản ứng cháy. Nhiệt độ đoạn nhiệt là mốc lý thuyết theo giả định hệ không trao đổi nhiệt với môi trường. Ngọn lửa thực có thể thấp hơn do bức xạ, đối lưu, truyền nhiệt và phản ứng không hoàn toàn.',section:'flame',label:'Nhiệt độ ngọn lửa'},
+  {keys:['oxygen','oxi','oxy','nitrogen','nitơ','nitrogen va oxygen'],answer:'Không khí khô thường được mô tả gần đúng có khoảng 21% oxygen và 78% nitrogen theo thể tích. Oxygen tham gia phản ứng cháy; nitrogen phần lớn đóng vai trò khí pha loãng trong điều kiện thông thường và cần được làm nóng cùng hỗn hợp. Khi điều kiện oxygen thay đổi, quá trình cháy và nhiệt độ ngọn lửa cũng có thể thay đổi.',section:'flame',label:'Oxygen và nitrogen trong không khí'},
+  {keys:['carbon monoxide','khi co','khi carbon monoxide','ngo doc co','thieu oxygen','chay khong hoan toan'],answer:'Khi nhiên liệu cháy không hoàn toàn, có thể hình thành carbon monoxide (CO). CO không màu, không mùi và độc; không thể nhận biết an toàn bằng giác quan. Cần sử dụng thiết bị đốt theo hướng dẫn, bảo đảm thông gió và không vận hành động cơ đốt trong trong không gian kín.',section:'flame',label:'Cháy không hoàn toàn và khí CO'},
+  {keys:['tu boc chay','autoignition','auto ignition','nhiet do tu chay'],answer:'Nhiệt độ tự bốc cháy là nhiệt độ thấp nhất mà tại đó chất tự bắt cháy trong điều kiện thử xác định mà không cần nguồn mồi như tia lửa hay ngọn lửa. Giá trị này phụ thuộc bản chất chất và cả phương pháp đo, thể tích/vật liệu bình thử, áp suất và nồng độ oxygen.',section:'auto',label:'Nhiệt độ tự bốc cháy'},
+  {keys:['octane','octan','210'],answer:'Trong bảng tham khảo đang có trên trang, octane (C₈H₁₈) được ghi ở 210°C. Hãy xem đây là giá trị tham khảo gắn với điều kiện/phương pháp đo cụ thể; các nguồn dữ liệu khác có thể ghi khác nhau.',section:'auto',label:'Bảng nhiệt độ tự bốc cháy'},
+  {keys:['pentane','pentan','285','am -49','-49'],answer:'Ví dụ pentane trên trang dùng hai mốc để phân biệt khái niệm: điểm chớp cháy khoảng −49°C và nhiệt độ tự bốc cháy khoảng 285°C. Mốc thứ nhất liên quan đến hơi bắt lửa khi có nguồn mồi; mốc thứ hai liên quan đến tự bắt cháy trong điều kiện thử.',section:'compare',label:'Bảng so sánh các mốc nhiệt'},
+  {keys:['37 8','37 8 do','phan loai','chat long de chay','ghs','osha'],answer:'Phần phân loại trong bài đang giữ mốc 37,8°C theo nội dung học tập ban đầu. Lưu ý: GHS/OSHA sử dụng các nhóm và ngưỡng phân loại khác, đồng thời có xét nhiệt độ sôi ban đầu ở một số nhóm. Khi đọc nhãn hóa chất hoặc SDS, hãy kiểm tra hệ tiêu chuẩn được viện dẫn thay vì trộn các hệ phân loại.',section:'flash',label:'Phân loại theo điểm chớp cháy'},
+  {keys:['sds','phieu an toan','an toan hoa chat','bao quan','van chuyen'],answer:'SDS (Safety Data Sheet – Phiếu an toàn hóa chất) cung cấp thông tin về nhận diện nguy cơ, xử lý, bảo quản, kiểm soát phơi nhiễm và ứng phó. Với chất dễ cháy, không dựa vào một con số nhiệt độ duy nhất để kết luận an toàn; hãy xem SDS của đúng sản phẩm và làm theo hướng dẫn của giáo viên/người phụ trách an toàn.',section:'glossary',label:'Từ điển nhanh và an toàn hóa chất'},
+  {keys:['tam giac chay','tam giac su chay','ba yeu to','nhien lieu','chat oxi hoa'],answer:'Tam giác sự cháy gồm ba yếu tố: nhiên liệu, chất oxi hóa (thường là oxygen trong không khí) và nhiệt. Mô hình giúp giải thích vì sao sự cháy cần các điều kiện phù hợp để bắt đầu và duy trì. Đây là mô hình nhập môn; các mô hình chuyên sâu có thể xét thêm phản ứng dây chuyền.',section:'overview',label:'Tổng quan – tam giác sự cháy'},
+  {keys:['cau truc tai lieu','muc luc','co nhung phan nao','noi dung trang','tom tat'],answer:'Tài liệu gồm: Tổng quan; Điểm chớp cháy; Nhiệt độ ngọn lửa; Nhiệt độ tự bốc cháy; Bảng tổng kết; Liên hệ thực tế; Từ điển nhanh; Nguồn tham khảo; và 12 câu hỏi tương tác ở cuối trang.',section:'overview',label:'Tổng quan tài liệu'}
+ ];
+ function findAssistantAnswer(question){
+  const normalized=normalizeQuestion(question);
+  if(!normalized)return null;
+  const words=normalized.split(/\\s+/).filter(word=>word.length>1);
+  let best=null,bestScore=0;
+  assistantKnowledge.forEach(item=>{
+   let score=0;
+   item.keys.forEach(key=>{
+    const normalizedKey=normalizeQuestion(key);
+    if(normalized.includes(normalizedKey))score=Math.max(score,normalizedKey.split(' ').length+2);
+    else{
+     const keyWords=normalizedKey.split(' ').filter(x=>x.length>2);
+     const matches=keyWords.filter(word=>words.includes(word)).length;
+     if(keyWords.length&&matches===keyWords.length)score=Math.max(score,matches+1);
+    }
+   });
+   if(score>bestScore){bestScore=score;best=item}
+  });
+  return bestScore>=2?best:null;
+ }
+ function answerAssistant(question){
+  const match=findAssistantAnswer(question);
+  if(match){
+   appendAssistantMessage('bot',match.answer,{id:match.section,label:match.label});
+   return;
+  }
+  const normalized=normalizeQuestion(question);
+  const article=document.querySelector('.article');
+  const paragraphs=article?Array.from(article.querySelectorAll('p,h3')):[];
+  const matches=paragraphs.map(el=>({el,text:el.textContent.trim(),score:normalizeQuestion(el.textContent).split(' ').filter(word=>word.length>3&&normalized.includes(word)).length}))
+   .filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,2);
+  if(matches.length){
+   const targetSection=matches[0].el.closest('.section[id]');
+   const excerpt=matches.map(x=>x.text).join(' ');
+   appendAssistantMessage('bot','Mình tìm thấy nội dung gần với câu hỏi của bạn trong tài liệu:\\n'+excerpt.slice(0,650),targetSection?{id:targetSection.id,label:targetSection.querySelector('h2')?.textContent.trim()||'Phần liên quan'}:null);
+   return;
+  }
+  appendAssistantMessage('bot','Mình chưa tìm thấy câu trả lời đủ chắc chắn trong nội dung tài liệu hiện tại. Bạn thử hỏi theo một trong các chủ đề: điểm chớp cháy, LFL/UFL, nhiệt độ ngọn lửa, oxygen, khí CO hoặc nhiệt độ tự bốc cháy nhé. Mình không muốn đoán khi tài liệu chưa hỗ trợ câu trả lời.');
+ }
+ function submitAssistantQuestion(question){
+  const value=String(question||'').trim();
+  if(!value)return;
+  appendAssistantMessage('user',value);
+  answerAssistant(value);
+  if(assistantInput)assistantInput.value='';
+ }
+ if(assistantToggle)assistantToggle.addEventListener('click',()=>setAssistantOpen(!assistant.classList.contains('open')));
+ if(assistantClose)assistantClose.addEventListener('click',()=>setAssistantOpen(false));
+ if(assistantClear)assistantClear.addEventListener('click',()=>{
+  if(assistantMessages)assistantMessages.innerHTML='<div class="assistant-message bot"><div class="assistant-bubble">Cuộc trò chuyện đã được làm mới. Bạn muốn tìm hiểu phần nào trong tài liệu?</div><div class="assistant-message-meta">Trợ lý học tập</div></div>';
+ });
+ if(assistantForm)assistantForm.addEventListener('submit',event=>{
+  event.preventDefault();submitAssistantQuestion(assistantInput.value);
+ });
+ if(assistantInput)assistantInput.addEventListener('keydown',event=>{
+  if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();submitAssistantQuestion(assistantInput.value)}
+ });
+ document.querySelectorAll('.assistant-suggestion').forEach(button=>button.addEventListener('click',()=>submitAssistantQuestion(button.dataset.question)));
+ document.addEventListener('pointerdown',event=>{
+  if(assistant&&assistant.classList.contains('open')&&!assistant.contains(event.target))setAssistantOpen(false);
+ });
+ document.addEventListener('keydown',event=>{
+  if(event.key==='Escape'&&assistant&&assistant.classList.contains('open'))setAssistantOpen(false);
+ });
+
  const article=document.querySelector('.article');
  const fontDown=document.getElementById('fontDown');
  const fontUp=document.getElementById('fontUp');
