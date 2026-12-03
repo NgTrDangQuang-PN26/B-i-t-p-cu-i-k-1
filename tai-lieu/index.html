@@ -1203,7 +1203,7 @@ th,td{padding:15px 17px}
   if(open&&assistantInput)setTimeout(()=>assistantInput.focus(),80);
  }
  function normalizeQuestion(value){
-  return String(value||'').toLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9°]+/g,' ').trim();
+  return String(value||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/g,'d').replace(/[^a-z0-9°]+/g,' ').trim();
  }
  function appendAssistantMessage(kind,text,link){
   const wrapper=document.createElement('div');wrapper.className='assistant-message '+kind;
@@ -1235,7 +1235,7 @@ th,td{padding:15px 17px}
  function findAssistantAnswer(question){
   const normalized=normalizeQuestion(question);
   if(!normalized)return null;
-  const words=normalized.split(/\\s+/).filter(word=>word.length>1);
+  const words=normalized.split(/\s+)/.filter(word=>word.length>1);
   let best=null,bestScore=0;
   assistantKnowledge.forEach(item=>{
    let score=0;
