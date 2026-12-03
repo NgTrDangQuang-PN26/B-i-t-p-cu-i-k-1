@@ -1235,7 +1235,7 @@ th,td{padding:15px 17px}
  function findAssistantAnswer(question){
   const normalized=normalizeQuestion(question);
   if(!normalized)return null;
-  const words=normalized.split(/\s+)/.filter(word=>word.length>1);
+  const words=normalized.split(/\s+/).filter(word=>word.length>1);
   let best=null,bestScore=0;
   assistantKnowledge.forEach(item=>{
    let score=0;
