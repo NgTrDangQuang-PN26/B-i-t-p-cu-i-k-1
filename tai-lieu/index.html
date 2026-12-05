@@ -484,6 +484,38 @@ th,td{padding:15px 17px}
 }
 @media(prefers-reduced-motion:reduce){.study-assistant-panel,.assistant-message{animation:none!important}}
 
+
+/* Heading legibility patch: keep ascenders/descenders clear during editorial reveals. */
+.hero-panel h1{
+ line-height:1.14!important;
+ padding:.06em 0 .16em!important;
+ margin-top:.12em;
+ overflow:visible!important;
+ height:auto!important;
+}
+.section-card h2,.quiz-shell>h2{
+ line-height:1.17!important;
+ padding:.08em 0 .17em!important;
+ margin-top:.12em;
+ overflow:visible!important;
+ height:auto!important;
+}
+.section-card h3,.quiz-shell h3,.scrolly-heading h3,.scrolly-step h3{
+ line-height:1.25!important;
+ padding:.035em 0 .075em!important;
+ overflow:visible!important;
+}
+.editorial-reveal:is(h1,h2,h3){
+ clip-path:none!important;
+ transition:opacity .85s cubic-bezier(.18,.78,.2,1),transform 1s cubic-bezier(.18,.78,.2,1)!important;
+}
+.editorial-reveal.visible:is(h1,h2,h3){clip-path:none!important}
+.flame-heading .burning-flame{vertical-align:middle;transform:translateY(-.04em)}
+@media(max-width:620px){
+ .hero-panel h1{line-height:1.16!important;padding-bottom:.19em!important}
+ .section-card h2,.quiz-shell>h2{line-height:1.19!important;padding-bottom:.19em!important}
+}
+
 </style>
 </head>
 <body>
