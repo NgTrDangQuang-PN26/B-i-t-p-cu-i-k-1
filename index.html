@@ -32,7 +32,7 @@ button{font:inherit}
 .kicker .dot{width:7px;height:7px;border-radius:50%;background:#ff9bb2;box-shadow:0 0 10px #ff9bb2}
 h1,h2,h3,p{margin:0}
 h1{font-size:clamp(30px,4.3vw,62px);line-height:1.02;letter-spacing:-.045em;font-weight:900}
-h2{font-size:clamp(28px,3.3vw,48px);line-height:1.05;letter-spacing:-.04em;font-weight:900}
+h2{font-size:clamp(28px,3.3vw,48px);line-height:1.16;letter-spacing:-.04em;font-weight:900;padding-bottom:.07em;overflow:visible}
 h3{font-size:clamp(16px,1.55vw,22px);line-height:1.15}
 .lead{font-size:clamp(15px,1.55vw,21px);line-height:1.48;color:#ffe8ed;max-width:850px}
 .muted{color:#f4c9d2}
@@ -129,8 +129,8 @@ h3{font-size:clamp(16px,1.55vw,22px);line-height:1.15}
 .source-pill{color:#ffe4ea;text-decoration:none;cursor:pointer}
 .thankyou-slide{justify-content:center;text-align:center;isolation:isolate;background:radial-gradient(ellipse at 50% 43%,#b51b36 0,transparent 39%),radial-gradient(ellipse at 10% 10%,#8b1232 0,transparent 34%),radial-gradient(ellipse at 88% 90%,#8f1232 0,transparent 34%),linear-gradient(145deg,#10040a,#380918 45%,#16040b)}
 .thankyou-slide:before{background-image:radial-gradient(#fff3f71a 1px,transparent 1px);background-size:18px 18px;opacity:.3}
-.thankyou-script{font-family:"Caveat","Segoe Print","Brush Script MT",cursive;font-size:clamp(68px,10vw,132px);line-height:.78;font-weight:700;letter-spacing:-.045em;color:#fff;text-shadow:0 9px 32px #09000688;transform:rotate(-3deg);margin:0 auto clamp(20px,3vw,34px);animation:thankYouReveal 1s cubic-bezier(.18,.8,.2,1) both}
-.slide.active .thankyou-script{animation:thankYouReveal 1s cubic-bezier(.18,.8,.2,1) both;animation-delay:var(--delay,0ms)}
+.thankyou-script{display:block;width:100%;max-width:100%;white-space:nowrap;overflow:visible;font-family:"Caveat","Segoe Print","Brush Script MT",cursive;font-size:clamp(58px,8.2vw,112px);line-height:1.12;padding:.12em .08em .2em;font-weight:700;letter-spacing:-.035em;color:#fff;text-shadow:0 9px 32px #09000688;transform:rotate(-3deg);margin:0 auto clamp(20px,3vw,34px);animation:thankYouReveal 1s cubic-bezier(.18,.8,.22,1) both}
+.slide.active h2.thankyou-script.reveal{animation:thankYouReveal 1s cubic-bezier(.18,.8,.22,1) both;animation-delay:var(--delay,0ms)}
 @keyframes thankYouReveal{from{opacity:0;transform:translateY(25px) rotate(-7deg) scale(.91);filter:blur(7px)}to{opacity:1;transform:rotate(-3deg) scale(1);filter:blur(0)}}
 .thankyou-eyebrow{font-size:clamp(10px,.95vw,13px);font-weight:900;letter-spacing:.22em;color:#ffd0da;text-transform:uppercase;margin-bottom:clamp(18px,2.5vw,30px)}
 .thankyou-copy{max-width:850px;margin:0 auto;color:#fff0f3;font-size:clamp(13px,1.45vw,18px);line-height:1.55;text-wrap:balance;text-shadow:0 2px 14px #13000866}
@@ -140,7 +140,7 @@ h3{font-size:clamp(16px,1.55vw,22px);line-height:1.15}
 .thankyou-orbit{position:absolute!important;inset:auto 0 0;width:100%;height:43%;z-index:0;pointer-events:none;opacity:.48}
 .thankyou-orbit path{fill:none;stroke:#fff;stroke-width:1.15;stroke-opacity:.86}
 .thankyou-orbit .dots{fill:#fff;stroke:none;opacity:.56}
-@media(max-width:560px){.thankyou-script{font-size:clamp(58px,16vw,90px)}.thankyou-copy{font-size:12px;max-width:96%}.thankyou-credit{bottom:10px}.thankyou-orbit{height:34%}}
+@media(max-width:560px){.thankyou-script{font-size:clamp(48px,12vw,78px);letter-spacing:-.04em;padding:.14em .05em .2em}.thankyou-copy{font-size:12px;max-width:96%}.thankyou-credit{bottom:10px}.thankyou-orbit{height:34%}}
 
 /* Morph is deliberately dormant until fullscreen mode is confirmed. */
 .morph-old{opacity:1;filter:none;transform:none;animation:none}
@@ -249,7 +249,7 @@ body.morph-done .morph-new{opacity:1;visibility:visible;filter:none;transform:no
 .slide.active.fx-flip{animation:flipReveal .88s cubic-bezier(.18,.8,.22,1) both}
 
 /* Text and elements arrive in a hierarchy rather than as one default pop. */
-@keyframes headingMaskIn{0%{opacity:0;clip-path:inset(0 0 90% 0);transform:translateY(24px) scale(.97)}72%{opacity:1;clip-path:inset(0 0 0 0);transform:translateY(-2px) scale(1.008)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:none}}
+@keyframes headingMaskIn{0%{opacity:0;transform:translateY(24px) scale(.97)}72%{opacity:1;transform:translateY(-2px) scale(1.008)}100%{opacity:1;transform:none}}
 @keyframes kickerStamp{0%{opacity:0;transform:translateY(-12px) scale(.86);letter-spacing:.24em}65%{opacity:1;transform:translateY(2px) scale(1.03)}100%{opacity:1;transform:none}}
 @keyframes card3DIn{0%{opacity:0;transform:perspective(900px) rotateY(10deg) translateY(25px) scale(.955);transform-origin:left center}75%{opacity:1;transform:perspective(900px) rotateY(-1deg) translateY(-2px) scale(1.008)}100%{opacity:1;transform:perspective(900px) rotateY(0) translateY(0) scale(1)}}
 @keyframes card3DInReverse{0%{opacity:0;transform:perspective(900px) rotateY(-10deg) translateY(25px) scale(.955);transform-origin:right center}75%{opacity:1;transform:perspective(900px) rotateY(1deg) translateY(-2px) scale(1.008)}100%{opacity:1;transform:perspective(900px) rotateY(0) translateY(0) scale(1)}}
@@ -258,7 +258,7 @@ body.morph-done .morph-new{opacity:1;visibility:visible;filter:none;transform:no
 @keyframes chipFloatIn{0%{opacity:0;transform:translateY(18px) rotate(-5deg) scale(.82)}70%{opacity:1;transform:translateY(-3px) rotate(1deg) scale(1.04)}100%{opacity:1;transform:none}}
 @keyframes tileFlipIn{0%{opacity:0;transform:perspective(800px) rotateY(-52deg) rotateX(12deg) translateY(14px) scale(.88)}72%{opacity:1;transform:perspective(800px) rotateY(5deg) translateY(-3px) scale(1.03)}100%{opacity:1;transform:perspective(800px) rotateY(0) rotateX(0) translateY(0) scale(1)}}
 @keyframes svgDrawLine{to{stroke-dashoffset:0}}
-.slide.active h2.reveal{animation:headingMaskIn .82s cubic-bezier(.18,.8,.22,1) both;animation-delay:var(--delay,0ms)}
+.slide.active h2.reveal{display:block;position:relative;z-index:2;flex-shrink:0;overflow:visible;padding-bottom:.1em;margin-bottom:.08em;line-height:1.16;animation:headingMaskIn .82s cubic-bezier(.18,.8,.22,1) both;animation-delay:var(--delay,0ms)}
 .slide.active .slide-head{animation:kickerStamp .62s cubic-bezier(.18,.8,.22,1) both}
 .slide.active .panel.reveal:nth-child(odd){animation:card3DIn .86s cubic-bezier(.18,.8,.22,1) both;animation-delay:var(--delay,120ms)}
 .slide.active .panel.reveal:nth-child(even){animation:card3DInReverse .86s cubic-bezier(.18,.8,.22,1) both;animation-delay:var(--delay,180ms)}
@@ -613,7 +613,7 @@ body.morph-done .morph-new{opacity:1;visibility:visible;filter:none;transform:no
 
    <section class="slide cover thankyou-slide">
     <div class="thankyou-eyebrow reveal" style="--delay:0ms">HÓA HỌC 10 · BÀI 6</div>
-    <h2 class="thankyou-script reveal" style="--delay:130ms">Thank You!</h2>
+    <h2 class="thankyou-script reveal" style="--delay:130ms">Thank You</h2>
     <p class="thankyou-copy reveal" style="--delay:300ms">Cảm ơn các bạn đã xem hết phần trình bày của mình. Nếu có bất kì ý kiến, đóng góp nào mình mong bạn sẽ góp ý để bài thuyết trình sau của mình càng hoàn thiện.</p>
     <a class="thankyou-link reveal" style="--delay:470ms" href="./tai-lieu/" target="_blank" rel="noopener noreferrer">Mở website tài liệu để tổng hợp và ôn tập <span aria-hidden="true">↗</span></a>
     <svg class="thankyou-orbit" viewBox="0 0 1400 360" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
